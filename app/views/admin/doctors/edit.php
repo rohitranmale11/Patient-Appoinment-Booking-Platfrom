@@ -1,0 +1,46 @@
+<?php
+$title = 'Edit doctor';
+$d = $doctor;
+?>
+<h1 class="text-2xl font-bold text-slate-800 mb-6">Edit doctor</h1>
+<div class="bg-white rounded-xl shadow border border-slate-100 p-6">
+    <form method="post" action="<?= base_url('admin/doctors/' . $d['id'] . '/edit') ?>" class="space-y-5 max-w-2xl">
+        <?= csrf_field() ?>
+        <div>
+            <label for="full_name" class="block text-sm font-medium text-slate-700 mb-1">Full name</label>
+            <input type="text" class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-200" id="full_name" name="full_name" required value="<?= sanitize($d['full_name']) ?>">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <p class="text-slate-500"><?= sanitize($d['email']) ?> <span class="text-slate-400">(cannot change)</span></p>
+        </div>
+        <div>
+            <label for="specialization_id" class="block text-sm font-medium text-slate-700 mb-1">Specialization</label>
+            <select id="specialization_id" name="specialization_id" class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-200">
+                <option value="">— Select —</option>
+                <?php foreach ($specializations ?? [] as $s): ?>
+                    <option value="<?= (int) $s['id'] ?>" <?= (isset($d['specialization_id']) && (int)$d['specialization_id'] === (int)$s['id']) ? 'selected' : '' ?>><?= sanitize($s['name']) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div>
+            <label for="speciality" class="block text-sm font-medium text-slate-700 mb-1">Speciality (custom text)</label>
+            <input type="text" class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-200" id="speciality" name="speciality" value="<?= $d['speciality'] ? sanitize($d['speciality']) : '' ?>">
+        </div>
+        <div>
+            <label for="department" class="block text-sm font-medium text-slate-700 mb-1">Department</label>
+            <input type="text" class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-200" id="department" name="department" value="<?= $d['department'] ? sanitize($d['department']) : '' ?>">
+        </div>
+        <div>
+            <label for="status" class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <select id="status" name="status" class="block w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-2.5 text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-200">
+                <option value="active" <?= $d['status'] === 'active' ? 'selected' : '' ?>>Active</option>
+                <option value="inactive" <?= $d['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option>
+            </select>
+        </div>
+        <div class="flex gap-3">
+            <button type="submit" class="px-5 py-2.5 text-white bg-teal-600 hover:bg-teal-700 rounded-lg font-medium">Save</button>
+            <a href="<?= base_url('admin/doctors') ?>" class="px-5 py-2.5 border border-slate-300 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Cancel</a>
+        </div>
+    </form>
+</div>
